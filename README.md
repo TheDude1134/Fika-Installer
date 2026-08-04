@@ -1,45 +1,28 @@
-# Fika-Installer
-A console application for installing Fika, Fika-Server, and Fika-Headless.
+﻿# IH Fika Installer (SPT 4.0.13 freeze)
 
-## Objective
-The goal is to make the tool as simple as possible with minimal user interaction. No bloated features, no complex GUI, and no configuration files - just execute and install. It is not a launcher nor a configuration tool, and never will be.
+This fork branch (`community-4.0.13`) builds **IH Fika Installer** for the Ironheart / community **SPT 4.0.13** stack.
 
-## Features
-* Install the latest version of Fika (Fika-Core and Fika-Server).
-* Install Fika Headless with profile management (create or use an existing headless profile).
-* Update Fika or Fika-Headless.
-* Symlink SPT folder to your Fika/Fika Headless folder to save disk space.
-* Command-line arguments are supported for automation.
+It downloads **only** from TheDude1134 pinned Releases (never `project-fika` `/latest`):
 
-## Usage
-* Place the Fika-Installer executable in your SPT folder.
-* Run the Fika-Installer executable.
-* Choose "Install Fika".
-* Wait for installation to finish.
-* Enjoy Fika!
+| Component | Pin |
+|-----------|-----|
+| Plugin | [v2.3.9](https://github.com/TheDude1134/Fika-Plugin/releases/tag/v2.3.9) |
+| Server | [v2.3.5](https://github.com/TheDude1134/Fika-Server-CSharp/releases/tag/v2.3.5) |
+| Headless | [v1.4.15](https://github.com/TheDude1134/Fika-Headless/releases/tag/v1.4.15) |
+| Headless Manager | [v1.4.0](https://github.com/TheDude1134/Fika-Headless-Manager/releases/tag/v1.4.0) |
 
-## Advanced usage
-There is an "Advanced options" menu with a few additional features:
-* "Install Fika in current folder" allows you to install Fika-Core and Fika-Server in the directory where Fika-Installer is located. The SPT files will be copied or symlinked.
-* "Install Fika Headless" allows you to install Fika-Core and Fika-Headless in the directory where Fika-Installer is located. The SPT files will be copied or symlinked.
+## Download
 
-## CLI
-### Supported arguments:
-```md
-install fika [--path <spt_path>] [--method <HardCopy> <Symlink>]
-install headless [--path <spt_path>] [--method <HardCopy> <Symlink>] [--profileId <headless_profile_id>]
-update fika
-update headless
-uninstall
+https://github.com/TheDude1134/Fika-Installer/releases/tag/v1.1.7-community-4013
+
+Do **not** use upstream Fika 2.4.x / Installer 1.2.0 with SPT 4.0.13.
+
+## Build
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true -o .\Build
 ```
-### Optional arguments:
-```md
---path is the EFT/SPT folder path to copy the files from to create a duplicate instance.
---method is the install method (HardCopy or Symlink). Only works if -path is defined.
---profileId is the headless profile id. If not specified, a new headless profile will be created.
-```
-## Admin requirement
-Fika-Installer requires admin elevation for firewall configuration and symlinking. Fika-Installer does not perform any other modifications to your system.
 
-## Linux Support
-Linux support is not planned. Feel free to submit a PR for Linux support.
+Output: `IH Fika Installer.exe`
+
+Upstream Project Fika is CC BY-NC-SA 4.0.
