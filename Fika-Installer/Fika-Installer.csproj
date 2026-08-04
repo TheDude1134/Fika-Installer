@@ -19,10 +19,6 @@
 	<PublishDir>$(ProjectDir)Build\</PublishDir>
   </PropertyGroup>
 
-  <Target Name="TriggerPublish" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" />
-  </Target>
-
   <ItemGroup>
     <Compile Remove="Build\**" />
     <EmbeddedResource Remove="Build\**" />
