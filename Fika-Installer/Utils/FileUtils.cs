@@ -1,5 +1,4 @@
-﻿using IWshRuntimeLibrary;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Compression;
 using File = System.IO.File;
 using ProgressBar = Fika_Installer.UI.ProgressBar;
@@ -224,9 +223,16 @@ namespace Fika_Installer.Utils
 
         public static void CreateShortcut(string shortcutPath, string targetPath, string workingDir, string iconPath, string description)
         {
-            WshShell shell = new();
-            IWshShortcut shortcut = (IWshShortcut)shell.CreateShortcut(shortcutPath);
+            // Late-bound WScript.Shell — avoids COMReference / full-framework MSBuild requirement.
+            Type? shellType = Type.GetTypeFromProgID("WScript.Shell");
+            if (shellType == null)
+            {
+                throw new InvalidOperationException("WScript.Shell ProgID is unavailable on this system.");
+            }
 
+            dynamic shell = Activator.CreateInstance(shellType)
+                ?? throw new InvalidOperationException("Failed to create WScript.Shell instance.");
+            dynamic shortcut = shell.CreateShortcut(shortcutPath);
             shortcut.TargetPath = targetPath;
             shortcut.WorkingDirectory = workingDir;
             shortcut.IconLocation = iconPath;
