@@ -10,7 +10,7 @@ namespace Fika_Installer
         private static readonly string _versionBuild = Assembly.GetExecutingAssembly().GetName().Version.Build.ToString();
 
         // Community SPT 4.0.13 freeze build — pins TheDude1134 mirrored releases (never project-fika /latest).
-        public static readonly string VersionString = $"Fika Installer v{_versionMajor}.{_versionMinor}.{_versionBuild}-community-4013";
+        public static readonly string VersionString = $"IH Fika Installer v{_versionMajor}.{_versionMinor}.{_versionBuild}";
         public static readonly string CurrentDir = Directory.GetCurrentDirectory();
         public static readonly string TempDir = Path.Combine(CurrentDir, "FikaInstallerTemp");
 
