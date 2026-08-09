@@ -3,25 +3,22 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <RootNamespace>Fika_Installer</RootNamespace>
+    <AssemblyName>IH Fika Installer</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-	<UseWindowsForms>true</UseWindowsForms>
-	<CETCompat>false</CETCompat>
-	<AssemblyVersion>1.2.0</AssemblyVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <CETCompat>false</CETCompat>
+    <AssemblyVersion>1.2.0</AssemblyVersion>
   </PropertyGroup>
-	
+
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
-	<PublishSingleFile>true</PublishSingleFile>
-	<IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
-	<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
-	<PublishDir>$(ProjectDir)Build\</PublishDir>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishDir>$(ProjectDir)Build\</PublishDir>
   </PropertyGroup>
-
-  <Target Name="TriggerPublish" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" />
-  </Target>
 
   <ItemGroup>
     <Compile Remove="Build\**" />
