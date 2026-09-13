@@ -28,7 +28,17 @@ public partial class PageFunctions
 
         SptInstaller sptInstaller = new(installDir);
 
-        if (!sptInstaller.InstallSptRequirements(installDir))
+        // Community SPTInstaller already extracted a complete SPT 4.1 tree. Re-applying
+        // launcher .delta patches + EFT cleanup on that tree corrupts vanilla boot.
+        if (isSptInstalled)
+        {
+            Logger.Log("SPT already installed; skipping launcher re-patch and EFT cleanup.");
+            if (!sptInstaller.GenerateSptShortcuts(installDir))
+            {
+                Logger.Warning("Could not refresh SPT shortcuts.");
+            }
+        }
+        else if (!sptInstaller.InstallSptRequirements(installDir))
         {
             Logger.Error("Failed to install SPT requirements.", true);
             return;

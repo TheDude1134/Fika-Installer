@@ -185,7 +185,11 @@ public sealed class SptInstaller(string sptDir)
     {
         try
         {
-            var sptFolder = Path.Combine(installDir, "SPT");
+            var sptFolder = Path.Combine(installDir, "SPT_Runtime");
+            if (!Directory.Exists(sptFolder))
+            {
+                sptFolder = Path.Combine(installDir, "SPT");
+            }
 
             var sptLauncherPath = Path.Combine(sptFolder, "SPT.Launcher.exe");
 

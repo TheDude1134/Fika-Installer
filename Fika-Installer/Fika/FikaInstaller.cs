@@ -82,14 +82,15 @@ public sealed partial class FikaInstaller(string installDir)
     {
         var bepInExPluginsPath = Path.Combine(installDir, @"BepInEx\plugins");
         var bepInExConfigPath = Path.Combine(installDir, @"BepInEx\config");
-        var userModsPath = Path.Combine(installDir, @"SPT\user\mods");
 
         string[] filesToDelete =
         [
             Path.Combine(bepInExPluginsPath, "Fika"),
             Path.Combine(bepInExConfigPath, "com.fika.core.cfg"),
             Path.Combine(bepInExConfigPath, "com.fika.headless.cfg"),
-            Path.Combine(userModsPath, "fika-server"),
+            Path.Combine(installDir, @"SPT_Runtime\user\mods\fika-server"),
+            Path.Combine(installDir, @"SPT\user\mods\fika-server"),
+            Path.Combine(installDir, @"user\mods\fika-server"),
             Path.Combine(installDir, "HeadlessConfig.json"),
             Path.Combine(installDir, "FikaHeadlessManager.exe"),
             Path.Combine(installDir, "FikaInstallerTemp")
