@@ -28,7 +28,7 @@ public partial class PageFunctions
 
         SptInstaller sptInstaller = new(installDir);
 
-        // Community SPTInstaller already extracted a complete SPT 4.1 tree. Re-applying
+        // Community SPTInstaller already extracted a complete SPT 5.0 tree. Re-applying
         // launcher .delta patches + EFT cleanup on that tree corrupts vanilla boot.
         if (isSptInstalled)
         {

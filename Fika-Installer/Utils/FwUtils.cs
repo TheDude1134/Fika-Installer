@@ -16,7 +16,7 @@ public static class FwUtils
 
     private static FirewallRule[] FirewallRules(string installDir)
     {
-        // 4.1.x uses SPT_Runtime\; 4.0.x used SPT\. Skip missing paths in CreateFirewallRulesElevated.
+        // 4.1.x and 5.0.x use SPT_Runtime\; 4.0.x used SPT\. Skip missing paths in CreateFirewallRulesElevated.
         var serverExe = Path.Combine(installDir, "SPT_Runtime", SptConstants.ServerExeName);
         if (!File.Exists(serverExe))
         {

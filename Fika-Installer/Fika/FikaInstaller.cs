@@ -39,7 +39,7 @@ public sealed partial class FikaInstaller(string installDir)
 
         if (!string.IsNullOrEmpty(compatibleEftVersion) && !string.IsNullOrEmpty(currentEftVersion))
         {
-            if (compatibleEftVersion != currentEftVersion)
+            if (!EftVersionsMatch(compatibleEftVersion, currentEftVersion))
             {
                 Logger.Error($"{gitHubRelease.Name} is not compatible with your Escape From Tarkov version.");
                 Logger.Error($"Your version:         {currentEftVersion}");
@@ -153,6 +153,22 @@ public sealed partial class FikaInstaller(string installDir)
         }
 
         return null;
+    }
+
+    // Official 5.0 notes say 1.3.5.48982; FileVersion may also be 1.3.5.1.48982.
+    private static bool EftVersionsMatch(string compatible, string current)
+    {
+        if (string.Equals(compatible, current, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        var compatibleBuild = compatible.Split('.').LastOrDefault();
+        var currentBuild = current.Split('.').LastOrDefault();
+
+        return !string.IsNullOrEmpty(compatibleBuild)
+            && compatibleBuild.Length >= 5
+            && string.Equals(compatibleBuild, currentBuild, StringComparison.Ordinal);
     }
 
     private bool DownloadRelease(GitHubAsset asset, string outputDir)
