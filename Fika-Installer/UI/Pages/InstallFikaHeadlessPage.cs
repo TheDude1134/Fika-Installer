@@ -77,7 +77,15 @@ public partial class PageFunctions
 
         SptInstaller sptInstaller = new(installDir);
 
-        if (!sptInstaller.InstallSptRequirements(installDir))
+        if (SptUtils.IsSptInstalled(installDir))
+        {
+            Logger.Log("SPT already installed; skipping launcher re-patch and EFT cleanup.");
+            if (!sptInstaller.GenerateSptShortcuts(installDir))
+            {
+                Logger.Warning("Could not refresh SPT shortcuts.");
+            }
+        }
+        else if (!sptInstaller.InstallSptRequirements(installDir))
         {
             Logger.Error("Failed to install SPT requirements.", true);
             return;

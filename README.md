@@ -1,4 +1,16 @@
-# Fika-Installer
+# IH Fika-Installer — SPT 5.0.1 freeze
+
+Infinity Horizons community installer. Downloads **only** from TheDude1134 pinned mirror tags (never `project-fika` `/latest`).
+
+| Pin | Tag |
+|-----|-----|
+| Plugin | `v3.0.0` |
+| Server | `v3.0.0` |
+| Headless | `v2.0.0` |
+| Headless Manager | `v1.4.0` (TheDude1134; upstream still 1.5.1) |
+
+Release tag: `v1.3.0-community-501`. Does not replace `v1.1.7-community-4013`, `v1.2.0-community-412`, `v1.2.0-community-415`, or `v1.2.0-community-416`.
+
 A console application for installing Fika, Fika-Server, and Fika-Headless.
 
 ## Objective

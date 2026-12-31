@@ -39,7 +39,7 @@ public sealed partial class FikaInstaller(string installDir)
 
         if (!string.IsNullOrEmpty(compatibleEftVersion) && !string.IsNullOrEmpty(currentEftVersion))
         {
-            if (compatibleEftVersion != currentEftVersion)
+            if (!EftVersionsMatch(compatibleEftVersion, currentEftVersion))
             {
                 Logger.Error($"{gitHubRelease.Name} is not compatible with your Escape From Tarkov version.");
                 Logger.Error($"Your version:         {currentEftVersion}");
@@ -82,14 +82,15 @@ public sealed partial class FikaInstaller(string installDir)
     {
         var bepInExPluginsPath = Path.Combine(installDir, @"BepInEx\plugins");
         var bepInExConfigPath = Path.Combine(installDir, @"BepInEx\config");
-        var userModsPath = Path.Combine(installDir, @"SPT\user\mods");
 
         string[] filesToDelete =
         [
             Path.Combine(bepInExPluginsPath, "Fika"),
             Path.Combine(bepInExConfigPath, "com.fika.core.cfg"),
             Path.Combine(bepInExConfigPath, "com.fika.headless.cfg"),
-            Path.Combine(userModsPath, "fika-server"),
+            Path.Combine(installDir, @"SPT_Runtime\user\mods\fika-server"),
+            Path.Combine(installDir, @"SPT\user\mods\fika-server"),
+            Path.Combine(installDir, @"user\mods\fika-server"),
             Path.Combine(installDir, "HeadlessConfig.json"),
             Path.Combine(installDir, "FikaHeadlessManager.exe"),
             Path.Combine(installDir, "FikaInstallerTemp")
@@ -152,6 +153,22 @@ public sealed partial class FikaInstaller(string installDir)
         }
 
         return null;
+    }
+
+    // Official 5.0 notes say 1.3.5.48982; FileVersion may also be 1.3.5.1.48982.
+    private static bool EftVersionsMatch(string compatible, string current)
+    {
+        if (string.Equals(compatible, current, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        var compatibleBuild = compatible.Split('.').LastOrDefault();
+        var currentBuild = current.Split('.').LastOrDefault();
+
+        return !string.IsNullOrEmpty(compatibleBuild)
+            && compatibleBuild.Length >= 5
+            && string.Equals(compatibleBuild, currentBuild, StringComparison.Ordinal);
     }
 
     private bool DownloadRelease(GitHubAsset asset, string outputDir)

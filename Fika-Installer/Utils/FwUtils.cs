@@ -16,8 +16,15 @@ public static class FwUtils
 
     private static FirewallRule[] FirewallRules(string installDir)
     {
+        // 4.1.x and 5.0.x use SPT_Runtime\; 4.0.x used SPT\. Skip missing paths in CreateFirewallRulesElevated.
+        var serverExe = Path.Combine(installDir, "SPT_Runtime", SptConstants.ServerExeName);
+        if (!File.Exists(serverExe))
+        {
+            serverExe = Path.Combine(installDir, "SPT", SptConstants.ServerExeName);
+        }
+
         return [
-            new("Fika (SPT) - TCP 6969", "Inbound", "TCP", "6969", Path.Combine(installDir, "SPT", SptConstants.ServerExeName)),
+            new("Fika (SPT) - TCP 6969", "Inbound", "TCP", "6969", serverExe),
             new("Fika (Core) - UDP 25565", "Inbound", "UDP", "25565", Path.Combine(installDir, EftConstants.GameExeName))
         ];
     }
